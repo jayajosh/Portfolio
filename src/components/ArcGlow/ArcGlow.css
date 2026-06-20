@@ -1,0 +1,70 @@
+/* Colour */
+
+.arc-glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.arc-ambient,
+.arc-colour,
+.arc-colour2 {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.arc-ambient {
+    stroke: url(#arcGradient);
+    stroke-width: 180;
+    opacity: 0.28;
+    filter: url(#arcBigBlur);
+}
+
+.arc-colour {
+    stroke: url(#arcGradient);
+    stroke-width: 80;
+    opacity: 0.65;
+    filter: url(#arcMidBlur);
+}
+
+.arc-colour2 {
+    stroke: url(#arcGradient);
+    stroke-width: 65;
+    opacity: 0.85;
+    filter: url(#arcSmallBlur);
+}
+
+
+/* Core */
+
+.arc-core-underblur {
+    fill: none;
+    stroke: white;
+    stroke-width: 10;
+    stroke-linecap: square;
+    opacity: 1;
+
+    filter: url(#coreUnderBlur);
+
+    transform: translateY(-25px);
+}
+
+.arc-core {
+    fill: none;
+    stroke: url(#coreGradient);
+    stroke-width: 7;
+    stroke-linecap: round;
+    opacity: 0.35;
+    transform: translateY(-25px);
+}
+
+.hotspot {
+    fill: url(#hotspotGradient);
+    filter: url(#hotspotBlur);
+    opacity: 0.75;
+    mix-blend-mode: screen;
+}

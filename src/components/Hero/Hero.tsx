@@ -1,7 +1,23 @@
+import { useState } from "react";
+import ArcGlow from "../../components/ArcGlow/ArcGlow";
+import "./Hero.css";
+
 export default function Hero() {
+    const [mouse, setMouse] = useState({ x: 0.5, y: 0.5 });
+
+    function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setMouse({
+            x: (e.clientX - rect.left) / rect.width,
+            y: (e.clientY - rect.top) / rect.height,
+        });
+    }
+
     return (
-        <section className="hero">
-            <div className="hero-content">
+        <section className="hero" onMouseMove={handleMouseMove}>
+            <ArcGlow mouseX={mouse.x} mouseY={mouse.y} />
+
+            {/* <div className="hero-content">
                 <h1>
                     Building digital experiences with precision and purpose.
                 </h1>
@@ -15,7 +31,7 @@ export default function Hero() {
                     <button>View Work</button>
                     <button>About Me</button>
                 </div>
-            </div>
+            </div> */}
         </section>
     );
 }
