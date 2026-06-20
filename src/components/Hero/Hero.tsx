@@ -15,7 +15,7 @@ export default function Hero() {
 
     return (
         <section className="hero" onMouseMove={handleMouseMove}>
-            <ArcGlow mouseX={mouse.x} mouseY={mouse.y} />
+            <ArcGlow mouseX={mouse.x}/>
 
             {/* <div className="hero-content">
                 <h1>
