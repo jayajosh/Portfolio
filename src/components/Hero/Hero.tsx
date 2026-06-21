@@ -1,5 +1,6 @@
 import { useState } from "react";
-import ArcGlow from "../../components/ArcGlow/ArcGlow";
+import ArcGlow from "./ArcGlow/ArcGlow";
+import Nebula from "./Nebula/Nebula";
 import "./Hero.css";
 
 export default function Hero() {
@@ -15,6 +16,7 @@ export default function Hero() {
 
     return (
         <section className="hero" onMouseMove={handleMouseMove}>
+            <Nebula mouseX={mouse.x} mouseY={mouse.y} />
             <ArcGlow mouseX={mouse.x}/>
 
             {/* <div className="hero-content">

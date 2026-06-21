@@ -1,0 +1,199 @@
+.nebula {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 45%, #070a16 0%, #010203 70%);
+    pointer-events: none;
+}
+
+/* Large soft colour clouds */
+.nebula-cloud {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: 0.8;
+    transform: translate3d(0, 0, 0);
+}
+
+.cloud-1 {
+    width: 900px;
+    height: 700px;
+    left: 60%;
+    top: 22%;
+    background: radial-gradient(
+        circle,
+        rgba(104, 70, 255, 0.34) 0%,
+        rgba(104, 70, 255, 0.12) 35%,
+        transparent 70%
+    );
+}
+
+.cloud-2 {
+    width: 850px;
+    height: 600px;
+    right: 10%;
+    top: 28%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 185, 255, 0.22) 0%,
+        rgba(0, 185, 255, 0.08) 40%,
+        transparent 72%
+    );
+}
+
+.cloud-3 {
+    width: 700px;
+    height: 500px;
+    left: 60%;
+    bottom: 12%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 60, 180, 0.16) 0%,
+        rgba(255, 60, 180, 0.06) 40%,
+        transparent 75%
+    );
+}
+
+.cloud-4 {
+    width: 1100px;
+    height: 800px;
+    left: 60%;
+    bottom: -25%;
+    background: radial-gradient(
+        circle,
+        rgba(60, 30, 160, 0.22) 0%,
+        rgba(60, 30, 160, 0.08) 45%,
+        transparent 75%
+    );
+}
+
+/* Stars */
+.stars {
+    position: absolute;
+    inset: 0;
+    /* background:
+        radial-gradient(circle at 75% 45%, #070a16 0%, #010203 70%);
+    pointer-events: none;
+    background-repeat: repeat; */
+}
+
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.star-distant {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.star-far {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.star-mid {
+    background: #dce7ff;
+    box-shadow: 0 0 3px rgba(150, 180, 255, 0.45);
+}
+
+.star-close {
+    background: #ffffff;
+    box-shadow: 0 0 6px rgba(180, 210, 255, 0.7);
+}
+
+.star-dust {
+    position: absolute;
+    inset: 0;
+    filter: url("#starDustFilter");
+    opacity: 0.2;
+    mix-blend-mode: screen;
+    pointer-events: none;
+
+}
+
+.star-parallax {
+    position: absolute;
+    inset: -10%;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.star-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.star-layer-distant {
+    animation: drift-distant 120s ease-in-out infinite alternate;
+}
+
+.star-layer-far {
+    animation: drift-far 95s ease-in-out infinite alternate;
+}
+
+.star-layer-mid {
+    animation: drift-mid 70s ease-in-out infinite alternate;
+}
+
+.star-layer-close {
+    animation: drift-close 45s ease-in-out infinite alternate;
+}
+
+@keyframes drift-distant {
+    from { transform: translate3d(-8px, 4px, 0); }
+    to   { transform: translate3d(10px, -6px, 0); }
+}
+
+@keyframes drift-far {
+    from { transform: translate3d(12px, -8px, 0); }
+    to   { transform: translate3d(-14px, 10px, 0); }
+}
+
+@keyframes drift-mid {
+    from { transform: translate3d(-18px, -10px, 0); }
+    to   { transform: translate3d(22px, 14px, 0); }
+}
+
+@keyframes drift-close {
+    from { transform: translate3d(26px, 12px, 0); }
+    to   { transform: translate3d(-32px, -18px, 0); }
+}
+
+
+.star-filter-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Faint mist over the whole background */
+.nebula-haze {
+    position: absolute;
+    inset: -20%;
+    background:
+        radial-gradient(ellipse at 50% 55%, rgba(130, 90, 255, 0.13), transparent 45%),
+        radial-gradient(ellipse at 55% 45%, rgba(0, 210, 255, 0.08), transparent 42%);
+    filter: blur(60px);
+    opacity: 0.9;
+}
+
+/* Optional noise overlay */
+.nebula-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/noise.png");
+    background-size: 300px 300px;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+}
+
+/* Dark vignette to keep it cinematic */
+.nebula-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, transparent 0%, rgba(1, 2, 3, 0.15) 45%, rgba(1, 2, 3, 0.85) 100%);
+}
