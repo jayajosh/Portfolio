@@ -1,0 +1,54 @@
+.rift-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.Rift {
+    position: absolute;
+    inset: 0;
+    /*background: rgb(255, 255, 255); */
+
+    opacity: 1;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    mask-mode: luminance;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+.RiftShadow {
+    position: absolute;
+    inset: 0;
+    background: rgb(228, 15, 199);
+
+    opacity: 0.66;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    mask-mode: luminance;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+
+}
+
+/* .RiftBG {
+    position: absolute;
+    inset: 0;
+    background: rgb(255, 255, 255);
+
+    opacity: 1;
+    z-index: 2;
+
+    mask-mode: luminance;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+} */

@@ -72,10 +72,18 @@
 .stars {
     position: absolute;
     inset: 0;
-    /* background:
-        radial-gradient(circle at 75% 45%, #070a16 0%, #010203 70%);
-    pointer-events: none;
-    background-repeat: repeat; */
+
+    -webkit-mask-image: url("../../../assets/StarMask.png");
+    -webkit-mask-mode: luminance;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+
+    mask-image: url("../../../assets/StarMask.png");
+    mask-mode: luminance;
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
 }
 
 

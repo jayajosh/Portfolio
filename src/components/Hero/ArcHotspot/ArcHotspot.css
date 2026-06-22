@@ -1,0 +1,19 @@
+.arc-hotspot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hotspot {
+    fill: url(#hotspotGradient);
+    filter: url(#hotspotBlur);
+    mix-blend-mode: screen;
+}
+.hotspot-align {
+    transform: translateY(35px) rotate(-1.5deg);
+    transform-origin: center;
+}

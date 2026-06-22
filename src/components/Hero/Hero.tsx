@@ -1,6 +1,9 @@
 import { useState } from "react";
 import ArcGlow from "./ArcGlow/ArcGlow";
+import ArcCore from "./ArcCore/ArcCore";
+import ArcHotspot from "./ArcHotspot/ArcHotspot";
 import Nebula from "./Nebula/Nebula";
+import Rift from "./Rift/Rift";
 import "./Hero.css";
 
 export default function Hero() {
@@ -16,8 +19,22 @@ export default function Hero() {
 
     return (
         <section className="hero" onMouseMove={handleMouseMove}>
+
             <Nebula mouseX={mouse.x} mouseY={mouse.y} />
-            <ArcGlow mouseX={mouse.x}/>
+            {/* <div className="rift-shadow" /> */}
+            <div
+                className="rift-scene"
+                style={{
+                    transform: `translate3d(${-mouse.x * 18}px, ${-mouse.y * 10}px, 0) scale(${1 + Math.abs(mouse.x) * 0.01})`,
+                }}
+            >
+                <Rift />
+                                <ArcCore />
+                        </div>
+                <ArcGlow mouseX={mouse.x} />
+
+                <ArcHotspot mouseX={mouse.x} />
+
 
             {/* <div className="hero-content">
                 <h1>

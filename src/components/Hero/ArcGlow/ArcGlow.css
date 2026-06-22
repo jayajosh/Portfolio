@@ -7,7 +7,6 @@
     height: 100%;
     overflow: visible;
     pointer-events: auto;
-    z-index: 1;
 }
 
 .arc-ambient,
@@ -15,32 +14,39 @@
 .arc-colour2 {
     fill: none;
     stroke-linecap: round;
+    stroke: url(#arcGradient);
 }
 
 .arc-ambient {
     stroke: url(#arcGradient);
-    stroke-width: 180;
-    opacity: 0.28;
+    stroke-width: 512;
+    opacity: 0.04;
     filter: url(#arcBigBlur);
 }
 
 .arc-colour {
-    fill: url(#arcGradient);
-    opacity: 0.65;
+    stroke-width: 256;
+    opacity: 0.08;
     filter: url(#arcMidBlur);
 }
 
 /* .arc-colour2 {
     stroke: url(#arcGradient);
-    stroke-width: 65;
-    opacity: 0.85;
-    filter: url(#arcSmallBlur);
+    stroke-width: 128;
+    opacity: 0.16;
+    filter: url(#arcMidBlur);
 } */
 
+.arc-fill {
+    fill: url(#arcGradient);
+    stroke-width: 128;
+    opacity: 0.32;
+    filter: url(#arcBigBlur);
+}
 
 /* Core */
 
-.arc-core-underblur {
+/* .arc-core-underblur {
     fill: white;
     stroke: white;
     stroke-width: 10;
@@ -50,9 +56,9 @@
     filter: url(#coreUnderBlur);
 
     transform: translateY(-40px);
-}
+} */
 
-.arc-core {
+/* .arc-core {
     fill: none;
     stroke: url(#coreGradient);
     stroke-width: 7;
@@ -70,13 +76,13 @@
     opacity: 1;
     transform: translateY(-0px);
     filter: url(#arcSmallBlur);
-}
+} */
 
 
 .hotspot {
     fill: url(#hotspotGradient);
     filter: url(#hotspotBlur);
-    opacity: 0.75;
+    opacity: 1;
     mix-blend-mode: screen;
 }
 
@@ -85,4 +91,5 @@
     filter: url(#noise);
     mix-blend-mode: multiply;
     opacity: 0.05;
+    z-index: 5;
 }

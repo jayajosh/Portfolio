@@ -1,134 +1,136 @@
 import "./ArcGlow.css";
+import Rift from "../Rift/Rift";
+import { CORE_PATH } from "../CorePath";
 import { useEffect, useRef, useState } from "react";
 
-const CORE_PATH =
-    "M2214.82,328.74c-179.55,144.12-342.46,243.03-463.79,308.62-235.23,127.17-364.67,156.43-420.69,167.24-105.59,20.37-195.42,22.48-256.9,20.69";
+// const CORE_PATH =
+//     "M2226.9,309.03C2097.6,429.4,1974.38,509.56,1882.01,561.47C1753.15,633.89,1645.38,673.22,1578.01,697.47C1513.45,720.71,1404.8,759.28,1256.23,785.91C1163.71,802.49,1084.34,809.32,1025.12,812.24";
 
-const CORE_GLOW_PATH =
-    "M2214.82,328.74c-179.55,144.12-342.46,243.03-463.79,308.62-235.23,127.17-364.67,156.43-420.69,167.24-105.59,20.37-195.42,22.48-256.9,20.69l-8.34-.27c-19.75,6-40.81,12.35-56.98,17.05l-.02.75c14.78,5.19,29.91,9.14,45.08,12.62,49.31,11.09,99.6,17.02,150.12,19.29,47.5,2.03,95,.62,142.32-5.69,4.42-.52,11.99-.96,16.24-1.37,162.89-13.67,318.46-76.04,457.9-158.98,78.68-48.07,152.49-105.16,221.13-165.94,71.33-63.59,138.05-132.44,196.48-208.33,16.54-21.64,32.3-43.45,46.59-66.83l-69.13,61.14Z";
+// const CORE_GLOW_PATH =
+//     "M1025.12,812.24L1025.12,812.25C1068.64,815.49,1131.02,818.71,1206.01,817.47C1331.92,815.4,1487.59,811.64,1669.57,750.36C1720.04,733.36,1811.86,701.78,1917.57,633.47C2074.45,532.1,2157.39,417.4,2175.79,391.25C2199.07,358.17,2215.94,329.15,2226.9,309.03C2097.6,429.4,1974.38,509.56,1882.01,561.47C1753.15,633.89,1645.38,673.22,1578.01,697.47C1513.45,720.71,1404.8,759.28,1256.23,785.91C1163.71,802.49,1084.34,809.32,1025.12,812.24";
 
-const GLOW_PATH =
-    "M2284.18,267.24c-14.35,23.52-30.19,45.44-46.82,67.2-58.44,75.89-125.15,144.74-196.48,208.33-68.64,60.77-142.45,117.86-221.13,165.94-139.43,82.94-295.01,145.32-457.9,158.98-4.25.41-11.81.85-16.24,1.37-47.32,6.31-94.82,7.72-142.32,5.69-50.52-2.27-100.81-8.2-150.12-19.29-15.17-3.47-30.3-7.42-45.08-12.62,0,0,.02-.75.02-.75,25.16-7.32,62.19-18.62,87.63-26.4,69.82-21.74,139.31-43.37,206.77-70.77,144.56-59.47,283.21-131.22,422.46-202.64,168.72-91.5,335.74-187.53,514.81-259.25,14.5-5.75,29.03-11.37,43.92-16.37,0,0,.47.58.47.58h0Z";
+// const GLOW_PATH =
+//     "M939.06,805.46C1055.81,852.11,1327.68,940.91,1646.38,860.8C1681.89,851.87,1935.03,785.26,2118.38,592.8C2209.36,513.18,2264.6,407.85,2267.71,298.13C2268,288.17,2267.93,270.54,2264.38,248.13C2264.26,248.19,2263.72,248.46,2263.6,248.52C2192.79,283.65,2072.41,315.8,1997.06,344.8C1871.33,393.24,1823.09,466.82,1616.39,552.8C1385.83,648.7,1297.05,643.54,998.39,778.13C973.2,789.48,952.6,799.08,939.06,805.46";
     
     type MouseTrack = {
     mouseX: number;
 };
 
 export default function ArcGlow({ mouseX }: MouseTrack) {
-    const pathRef = useRef<SVGPathElement | null>(null);
+//     const pathRef = useRef<SVGPathElement | null>(null);
 
-    const hotspotLengthRef = useRef(0);
-    const animationRef = useRef<number | null>(null);
+//     const hotspotLengthRef = useRef(0);
+//     const animationRef = useRef<number | null>(null);
 
-    const [hotspot, setHotspot] = useState({
-        x: 1280,
-        y: 680,
-        angle: -18,
-        rx: 910,
-        ry: 520,
-        opacity: 0.75,
-    });
+//     const [hotspot, setHotspot] = useState({
+//         x: 1280,
+//         y: 680,
+//         angle: -18,
+//         rx: 910,
+//         ry: 520,
+//         opacity: 0.75,
+//     });
 
-    useEffect(() => {
-        const path = pathRef.current;
-        if (!path) return;
+//     useEffect(() => {
+//         const path = pathRef.current;
+//         if (!path) return;
 
-        const length = path.getTotalLength();
-        hotspotLengthRef.current = length * 0.5;
-    }, []);
+//         const length = path.getTotalLength();
+//         hotspotLengthRef.current = length * 0.5;
+//     }, []);
 
-    useEffect(() => {
-        const path = pathRef.current;
-        if (!path) return;
+//     useEffect(() => {
+//         const path = pathRef.current;
+//         if (!path) return;
 
-        const length = path.getTotalLength();
+//         const length = path.getTotalLength();
 
-        const startT = 1 / 8;
-        const endT = 7 / 8;
+//         const startT = 1 / 8;
+//         const endT = 7 / 8;
 
-        const startLength = length * startT;
-        const endLength = length * endT;
+//         const startLength = length * startT;
+//         const endLength = length * endT;
 
-        const clampedX = Math.max(0, Math.min(1, mouseX));
+//         const clampedX = Math.max(0, Math.min(1, mouseX));
 
-        const targetLength =
-        startLength + (endLength - startLength) * (1 - clampedX);
+//         const targetLength =
+//         startLength + (endLength - startLength) * (1 - clampedX);
 
-    function animate() {
-        const path = pathRef.current;
-        if (!path) return;
+//     function animate() {
+//         const path = pathRef.current;
+//         if (!path) return;
 
-        const current = hotspotLengthRef.current;
-        const distance = targetLength - current;
+//         const current = hotspotLengthRef.current;
+//         const distance = targetLength - current;
 
-        // slower when far away, faster when close
-        const distanceAbs = Math.abs(distance);
-        const speed =
-            distanceAbs > 300 ? 0.025 :
-            distanceAbs > 150 ? 0.045 :
-            distanceAbs > 60 ? 0.075 :
-            0.12;
+//         // slower when far away, faster when close
+//         const distanceAbs = Math.abs(distance);
+//         const speed =
+//             distanceAbs > 300 ? 0.025 :
+//             distanceAbs > 150 ? 0.045 :
+//             distanceAbs > 60 ? 0.075 :
+//             0.12;
 
-        const nextLength = current + distance * speed;
+//         const nextLength = current + distance * speed;
 
-        hotspotLengthRef.current = nextLength;
+//         hotspotLengthRef.current = nextLength;
 
-        const point = path.getPointAtLength(nextLength);
+//         const point = path.getPointAtLength(nextLength);
 
-        const prevPoint = path.getPointAtLength(
-            Math.max(0, nextLength - 8)
-        );
+//         const prevPoint = path.getPointAtLength(
+//             Math.max(0, nextLength - 8)
+//         );
 
-        const nextPoint = path.getPointAtLength(
-            Math.min(length, nextLength + 8)
-        );
+//         const nextPoint = path.getPointAtLength(
+//             Math.min(length, nextLength + 8)
+//         );
 
-        const angle =
-            Math.atan2(
-                nextPoint.y - prevPoint.y,
-                nextPoint.x - prevPoint.x
-            ) * (180 / Math.PI);
+//         const angle =
+//             Math.atan2(
+//                 nextPoint.y - prevPoint.y,
+//                 nextPoint.x - prevPoint.x
+//             ) * (180 / Math.PI);
 
-        const t = nextLength / length;
-        const centreStrength = Math.sin(t * Math.PI);
+//         const t = nextLength / length;
+//         const centreStrength = Math.sin(t * Math.PI);
 
-        const minRx = 350;
-        const maxRx = 550;
+//         const minRx = 350;
+//         const maxRx = 550;
 
-        const minRy = 250;
-        const maxRy = 450;
+//         const minRy = 250;
+//         const maxRy = 450;
 
-        const rx = minRx + (maxRx - minRx) * centreStrength;
-        const ry = minRy + (maxRy - minRy) * centreStrength;
+//         const rx = minRx + (maxRx - minRx) * centreStrength;
+//         const ry = minRy + (maxRy - minRy) * centreStrength;
 
-        const opacity = 0.25 + centreStrength * 0.5;
+//         const opacity = 0.25 + centreStrength * 0.5;
 
-        setHotspot({
-            x: point.x,
-            y: point.y,
-            angle,
-            rx,
-            ry,
-            opacity,
-        });
+//         setHotspot({
+//             x: point.x,
+//             y: point.y,
+//             angle,
+//             rx,
+//             ry,
+//             opacity,
+//         });
 
-        if (Math.abs(distance) > 0.5) {
-            animationRef.current = requestAnimationFrame(animate);
-        }
-    }
+//         if (Math.abs(distance) > 0.5) {
+//             animationRef.current = requestAnimationFrame(animate);
+//         }
+//     }
 
-    if (animationRef.current !== null) {
-        cancelAnimationFrame(animationRef.current);
-    }
+//     if (animationRef.current !== null) {
+//         cancelAnimationFrame(animationRef.current);
+//     }
 
-    animationRef.current = requestAnimationFrame(animate);
+//     animationRef.current = requestAnimationFrame(animate);
 
-    return () => {
-        if (animationRef.current !== null) {
-            cancelAnimationFrame(animationRef.current);
-        }
-    };
-}, [mouseX]);
+//     return () => {
+//         if (animationRef.current !== null) {
+//             cancelAnimationFrame(animationRef.current);
+//         }
+//     };
+// }, [mouseX]);
 
     return (
         <svg
@@ -149,17 +151,6 @@ export default function ArcGlow({ mouseX }: MouseTrack) {
                     <feColorMatrix type="saturate" values="0" />
                 </filter>
 
-                <radialGradient id="hotspotGradient">
-                    <stop offset="0%" stopColor="white" stopOpacity="0.9" />
-                    <stop offset="35%" stopColor="#D6D3C8" stopOpacity="0.35" />
-                    <stop offset="70%" stopColor="#F24BE7" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="white" stopOpacity="0" />
-                </radialGradient>
-
-                <filter id="hotspotBlur" x="-200%" y="-200%" width="900%" height="300%">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
-                </filter>
-
                 <linearGradient id="arcGradient" x1="100%" y1="100%" x2="0%" y2="100%">
                     <stop offset="0%" stop-color="#5D27F2"/>
                     <stop offset="28%" stop-color="#4B75FF"/>
@@ -168,99 +159,41 @@ export default function ArcGlow({ mouseX }: MouseTrack) {
 
                 <filter id="arcBigBlur" x="-100%" y="-100%" width="300%" height="300%">
                     <feGaussianBlur
-                        stdDeviation="80" 
+                        stdDeviation="70" 
                     />
                 </filter>
 
                 <filter id="arcMidBlur" x="-100%" y="-100%" width="300%" height="300%">
-                    <feGaussianBlur stdDeviation="30" />
+                    <feGaussianBlur stdDeviation="60" />
                 </filter>
 
                 <filter id="arcSmallBlur" x="-100%" y="-100%" width="300%" height="300%">
                     <feGaussianBlur stdDeviation="30" />
                 </filter>
-
-                <linearGradient id="coreGradient" x1="100%" y1="000%" x2="000%" y2="100%">
-                    <stop offset="0%" stop-color="#5d27f200"/>
-                    <stop offset="33%" stop-color="#ffffffaa"/>
-                    <stop offset="66%" stop-color="#ffffffaa"/>
-                    <stop offset="100%" stop-color="#ffffff00"/>
-                </linearGradient>
-
-                <filter id="coreUnderBlur" x="-100%" y="-100%" width="400%" height="400%">
-                    <feGaussianBlur stdDeviation="25" />
-                </filter>
-
-                <filter id="coreBlur" x="-100%" y="-100%" width="400%" height="400%">
-                    <feGaussianBlur stdDeviation="5" />
-                </filter>
-
-
-                <mask id="underMask">
-
-                    <path
-                        d={CORE_PATH}
-                        stroke="white"
-                        stroke-width="220"
-                        stroke-linecap="round"
-                        fill="none"
-                        transform="translate(0 20)"
-                    />
-                </mask>
             </defs>
 
     {/* Colour */}
                 <path
-                    d={GLOW_PATH}
+                    d={CORE_PATH}
                     className="arc-ambient"
                 />
 
                 <path
-                    d={GLOW_PATH}
+                    d={CORE_PATH}
                     className="arc-colour"
                 />
     
                 <path
                     d={CORE_PATH}
                     className="arc-colour2"
-                />
-
-    {/* Core */}
+                /> 
+                
                 <path
                     d={CORE_PATH}
-                    className="arc-core"
-                /> 
-
-                <path
-                    d={CORE_PATH}
-                    className="arc-core2"
-                /> 
-
-                <path 
-                    d={CORE_GLOW_PATH}
-                    className="arc-core-underblur"
+                    className="arc-fill"
                 />
-
-                <path
-                    ref={pathRef}
-                    d={CORE_PATH}
-                    fill="none"
-                    stroke="transparent"
-                    strokeWidth="1"
-                />
-
-
-                <ellipse
-                    className="hotspot"
-                    cx={hotspot.x}
-                    cy={hotspot.y+25}
-                    rx={hotspot.rx}
-                    ry={hotspot.ry+25}
-                    opacity={hotspot.opacity}
-                    transform={`rotate(${hotspot.angle} ${hotspot.x} ${hotspot.y})`}
-                /> 
-
-                {/* <rect
+{/* 
+                <rect
                 className="noise"
                     x="0"
                     y="0"

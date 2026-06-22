@@ -3,6 +3,7 @@
     min-height: 100vh;
     overflow: hidden;
     background: #010203;
+    isolation: isolate;
 }
 
 .hero-curve {
@@ -119,3 +120,70 @@
     font-size: 1.25rem;
     color: #b8b4ab;
 } */
+
+.arc-glow {
+    position: absolute;
+    inset: 0;
+
+    /* background: radial-gradient(
+        ellipse at center,
+        white 0%,
+        #d6d3c8 30%,
+        #4B75FF 70%,
+        #FE56E5 100%
+    ); */
+
+    /* mask-image: url("../../assets/RiftMask.png");
+    mask-mode: luminance;
+
+    -webkit-mask-image: url("../../assets/RiftMask.png");
+    -webkit-mask-mode: luminance;
+
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain; */
+
+    z-index: 3;
+    mix-blend-mode: hard-light;
+}
+
+.rift-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.arc-core{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: auto;
+    z-index: 4;
+    mix-blend-mode: lum;
+}
+
+.nebula{
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: url("../../assets/StarMask.png");
+    -webkit-mask-mode: luminance;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+
+    mask-image: url("../../assets/StarMask.png");
+    mask-mode: luminance;
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+}
+
+.rift-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+}
